@@ -1,0 +1,341 @@
+/* AUTOMATICALLY GENERATED CODE DO NOT MODIFY */
+/*   To generate run: "serverpod generate"    */
+
+// ignore_for_file: implementation_imports
+// ignore_for_file: library_private_types_in_public_api
+// ignore_for_file: non_constant_identifier_names
+// ignore_for_file: public_member_api_docs
+// ignore_for_file: type_literal_in_constant_pattern
+// ignore_for_file: use_super_parameters
+// ignore_for_file: invalid_use_of_internal_member
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:serverpod_client/serverpod_client.dart' as _i1;
+import 'dtos/login_response.dart' as _i2;
+import 'entities/admin_log.dart' as _i3;
+import 'entities/api_key.dart' as _i4;
+import 'entities/app_role.dart' as _i5;
+import 'entities/app_user.dart' as _i6;
+import 'entities/member.dart' as _i7;
+import 'entities/order.dart' as _i8;
+import 'entities/order_status.dart' as _i9;
+import 'entities/tenant.dart' as _i10;
+import 'exceptions/app_exception.dart' as _i11;
+import 'greetings/greeting.dart' as _i12;
+import 'simple_data.dart' as _i13;
+import 'package:ityu_client/src/protocol/entities/api_key.dart' as _i14;
+import 'package:ityu_client/src/protocol/entities/app_user.dart' as _i15;
+import 'package:ityu_client/src/protocol/entities/order.dart' as _i16;
+import 'dart:typed_data' as _i17;
+import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
+    as _i18;
+import 'package:serverpod_auth_client/serverpod_auth_client.dart' as _i19;
+import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+    as _i20;
+export 'dtos/login_response.dart';
+export 'entities/admin_log.dart';
+export 'entities/api_key.dart';
+export 'entities/app_role.dart';
+export 'entities/app_user.dart';
+export 'entities/member.dart';
+export 'entities/order.dart';
+export 'entities/order_status.dart';
+export 'entities/tenant.dart';
+export 'exceptions/app_exception.dart';
+export 'greetings/greeting.dart';
+export 'simple_data.dart';
+export 'client.dart';
+
+class Protocol extends _i1.SerializationManager {
+  Protocol._();
+
+  factory Protocol() => _instance;
+
+  static final Protocol _instance = Protocol._();
+
+  static String? getClassNameFromObjectJson(dynamic data) {
+    if (data is! Map) return null;
+    final className = data['__className__'] as String?;
+    return className;
+  }
+
+  @override
+  T deserialize<T>(
+    dynamic data, [
+    Type? t,
+  ]) {
+    t ??= T;
+
+    final dataClassName = getClassNameFromObjectJson(data);
+    if (dataClassName != null && dataClassName != getClassNameForType(t)) {
+      try {
+        return deserializeByClassName({
+          'className': dataClassName,
+          'data': data,
+        });
+      } on FormatException catch (_) {
+        // If the className is not recognized (e.g., older client receiving
+        // data with a new subtype), fall back to deserializing without the
+        // className, using the expected type T.
+      }
+    }
+
+    if (t == _i2.LoginResponse) {
+      return _i2.LoginResponse.fromJson(data) as T;
+    }
+    if (t == _i3.AdminLog) {
+      return _i3.AdminLog.fromJson(data) as T;
+    }
+    if (t == _i4.ApiKey) {
+      return _i4.ApiKey.fromJson(data) as T;
+    }
+    if (t == _i5.AppRole) {
+      return _i5.AppRole.fromJson(data) as T;
+    }
+    if (t == _i6.AppUser) {
+      return _i6.AppUser.fromJson(data) as T;
+    }
+    if (t == _i7.Member) {
+      return _i7.Member.fromJson(data) as T;
+    }
+    if (t == _i8.Order) {
+      return _i8.Order.fromJson(data) as T;
+    }
+    if (t == _i9.OrderStatus) {
+      return _i9.OrderStatus.fromJson(data) as T;
+    }
+    if (t == _i10.Tenant) {
+      return _i10.Tenant.fromJson(data) as T;
+    }
+    if (t == _i11.AppException) {
+      return _i11.AppException.fromJson(data) as T;
+    }
+    if (t == _i12.Greeting) {
+      return _i12.Greeting.fromJson(data) as T;
+    }
+    if (t == _i13.SimpleData) {
+      return _i13.SimpleData.fromJson(data) as T;
+    }
+    if (t == _i1.getType<_i2.LoginResponse?>()) {
+      return (data != null ? _i2.LoginResponse.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i3.AdminLog?>()) {
+      return (data != null ? _i3.AdminLog.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i4.ApiKey?>()) {
+      return (data != null ? _i4.ApiKey.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i5.AppRole?>()) {
+      return (data != null ? _i5.AppRole.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i6.AppUser?>()) {
+      return (data != null ? _i6.AppUser.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i7.Member?>()) {
+      return (data != null ? _i7.Member.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i8.Order?>()) {
+      return (data != null ? _i8.Order.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i9.OrderStatus?>()) {
+      return (data != null ? _i9.OrderStatus.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i10.Tenant?>()) {
+      return (data != null ? _i10.Tenant.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i11.AppException?>()) {
+      return (data != null ? _i11.AppException.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i12.Greeting?>()) {
+      return (data != null ? _i12.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i13.SimpleData?>()) {
+      return (data != null ? _i13.SimpleData.fromJson(data) : null) as T;
+    }
+    if (t == List<_i7.Member>) {
+      return (data as List).map((e) => deserialize<_i7.Member>(e)).toList()
+          as T;
+    }
+    if (t == _i1.getType<List<_i7.Member>?>()) {
+      return (data != null
+              ? (data as List).map((e) => deserialize<_i7.Member>(e)).toList()
+              : null)
+          as T;
+    }
+    if (t == List<_i14.ApiKey>) {
+      return (data as List).map((e) => deserialize<_i14.ApiKey>(e)).toList()
+          as T;
+    }
+    if (t == List<_i15.AppUser>) {
+      return (data as List).map((e) => deserialize<_i15.AppUser>(e)).toList()
+          as T;
+    }
+    if (t == List<_i16.Order>) {
+      return (data as List).map((e) => deserialize<_i16.Order>(e)).toList()
+          as T;
+    }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_i17.ByteData>) {
+      return (data as List).map((e) => deserialize<_i17.ByteData>(e)).toList()
+          as T;
+    }
+    try {
+      return _i18.Protocol().deserialize<T>(data, t);
+    } on _i1.DeserializationTypeNotFoundException catch (_) {}
+    try {
+      return _i19.Protocol().deserialize<T>(data, t);
+    } on _i1.DeserializationTypeNotFoundException catch (_) {}
+    try {
+      return _i20.Protocol().deserialize<T>(data, t);
+    } on _i1.DeserializationTypeNotFoundException catch (_) {}
+    return super.deserialize<T>(data, t);
+  }
+
+  static String? getClassNameForType(Type type) {
+    return switch (type) {
+      _i2.LoginResponse => 'LoginResponse',
+      _i3.AdminLog => 'AdminLog',
+      _i4.ApiKey => 'ApiKey',
+      _i5.AppRole => 'AppRole',
+      _i6.AppUser => 'AppUser',
+      _i7.Member => 'Member',
+      _i8.Order => 'Order',
+      _i9.OrderStatus => 'OrderStatus',
+      _i10.Tenant => 'Tenant',
+      _i11.AppException => 'AppException',
+      _i12.Greeting => 'Greeting',
+      _i13.SimpleData => 'SimpleData',
+      _ => null,
+    };
+  }
+
+  @override
+  String? getClassNameForObject(Object? data) {
+    String? className = super.getClassNameForObject(data);
+    if (className != null) return className;
+
+    if (data is Map<String, dynamic> && data['__className__'] is String) {
+      return (data['__className__'] as String).replaceFirst('ityu.', '');
+    }
+
+    switch (data) {
+      case _i2.LoginResponse():
+        return 'LoginResponse';
+      case _i3.AdminLog():
+        return 'AdminLog';
+      case _i4.ApiKey():
+        return 'ApiKey';
+      case _i5.AppRole():
+        return 'AppRole';
+      case _i6.AppUser():
+        return 'AppUser';
+      case _i7.Member():
+        return 'Member';
+      case _i8.Order():
+        return 'Order';
+      case _i9.OrderStatus():
+        return 'OrderStatus';
+      case _i10.Tenant():
+        return 'Tenant';
+      case _i11.AppException():
+        return 'AppException';
+      case _i12.Greeting():
+        return 'Greeting';
+      case _i13.SimpleData():
+        return 'SimpleData';
+    }
+    className = _i18.Protocol().getClassNameForObject(data);
+    if (className != null) {
+      return 'serverpod_auth_idp.$className';
+    }
+    className = _i19.Protocol().getClassNameForObject(data);
+    if (className != null) {
+      return 'serverpod_auth.$className';
+    }
+    className = _i20.Protocol().getClassNameForObject(data);
+    if (className != null) {
+      return 'serverpod_auth_core.$className';
+    }
+    return null;
+  }
+
+  @override
+  dynamic deserializeByClassName(Map<String, dynamic> data) {
+    var dataClassName = data['className'];
+    if (dataClassName is! String) {
+      return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'LoginResponse') {
+      return deserialize<_i2.LoginResponse>(data['data']);
+    }
+    if (dataClassName == 'AdminLog') {
+      return deserialize<_i3.AdminLog>(data['data']);
+    }
+    if (dataClassName == 'ApiKey') {
+      return deserialize<_i4.ApiKey>(data['data']);
+    }
+    if (dataClassName == 'AppRole') {
+      return deserialize<_i5.AppRole>(data['data']);
+    }
+    if (dataClassName == 'AppUser') {
+      return deserialize<_i6.AppUser>(data['data']);
+    }
+    if (dataClassName == 'Member') {
+      return deserialize<_i7.Member>(data['data']);
+    }
+    if (dataClassName == 'Order') {
+      return deserialize<_i8.Order>(data['data']);
+    }
+    if (dataClassName == 'OrderStatus') {
+      return deserialize<_i9.OrderStatus>(data['data']);
+    }
+    if (dataClassName == 'Tenant') {
+      return deserialize<_i10.Tenant>(data['data']);
+    }
+    if (dataClassName == 'AppException') {
+      return deserialize<_i11.AppException>(data['data']);
+    }
+    if (dataClassName == 'Greeting') {
+      return deserialize<_i12.Greeting>(data['data']);
+    }
+    if (dataClassName == 'SimpleData') {
+      return deserialize<_i13.SimpleData>(data['data']);
+    }
+    if (dataClassName.startsWith('serverpod_auth_idp.')) {
+      data['className'] = dataClassName.substring(19);
+      return _i18.Protocol().deserializeByClassName(data);
+    }
+    if (dataClassName.startsWith('serverpod_auth.')) {
+      data['className'] = dataClassName.substring(15);
+      return _i19.Protocol().deserializeByClassName(data);
+    }
+    if (dataClassName.startsWith('serverpod_auth_core.')) {
+      data['className'] = dataClassName.substring(20);
+      return _i20.Protocol().deserializeByClassName(data);
+    }
+    return super.deserializeByClassName(data);
+  }
+
+  /// Maps any `Record`s known to this [Protocol] to their JSON representation
+  ///
+  /// Throws in case the record type is not known.
+  ///
+  /// This method will return `null` (only) for `null` inputs.
+  Map<String, dynamic>? mapRecordToJson(Record? record) {
+    if (record == null) {
+      return null;
+    }
+    try {
+      return _i18.Protocol().mapRecordToJson(record);
+    } catch (_) {}
+    try {
+      return _i19.Protocol().mapRecordToJson(record);
+    } catch (_) {}
+    try {
+      return _i20.Protocol().mapRecordToJson(record);
+    } catch (_) {}
+    throw Exception('Unsupported record type ${record.runtimeType}');
+  }
+}

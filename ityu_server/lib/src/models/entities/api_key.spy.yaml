@@ -1,0 +1,17 @@
+class: ApiKey
+table: api_key
+fields:
+  uuid: String          # 业务逻辑使用的唯一标识
+  keyValue: String      # API Key 内容
+  clientName: String    # 客户端名称
+  isActive: bool, default=true
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  # 为 uuid 增加索引，提升查询性能
+  api_key_uuid_idx:
+    fields: uuid
+  # keyValue 必须唯一
+  api_key_value_unique:
+    fields: keyValue
+    unique: true

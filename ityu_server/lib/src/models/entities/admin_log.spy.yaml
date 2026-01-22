@@ -1,0 +1,16 @@
+class: AdminLog
+table: admin_log
+fields:
+  uuid: String
+  adminId: String
+  adminName: String
+  method: String
+  path: String
+  ip: String
+  statusCode: int
+  payload: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  admin_log_uuid_idx:
+    fields: uuid

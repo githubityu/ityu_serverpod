@@ -1,0 +1,36 @@
+class: Order
+table: order
+fields:
+  uuid: String
+
+  # 1. 物理 ID 字段
+  userId: int
+  tenantId: int, default=1    # <--- 必须增加：标记订单属于哪个租户
+
+  # 2. 逻辑关联对象
+  # 警告：onDelete=Cascade 在订单上要慎用。
+  # 如果用户注销了，订单（财务数据）通常应该保留，建议去掉 Cascade 或改为默认。
+  user: AppUser?, relation(field=userId)
+  tenant: Tenant?, relation(field=tenantId) # 关联租户
+
+  outTradeNo: String
+  transactionId: String?
+  amount: int            # 建议：金额用 int（单位：分），避免浮点数精度问题
+  status: OrderStatus
+  createdAt: DateTime
+  updatedAt: DateTime
+
+indexes:
+  order_uuid_idx:
+    fields: uuid
+    unique: true
+  order_out_trade_no_unique:
+    fields: outTradeNo
+    unique: true
+  order_user_id_idx:
+    fields: userId
+    unique: false
+  # 必须增加：租户索引。用于快速查询某家公司的所有订单
+  order_tenant_id_idx:
+    fields: tenantId
+    unique: false

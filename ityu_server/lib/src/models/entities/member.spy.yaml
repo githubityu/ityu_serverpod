@@ -1,0 +1,25 @@
+class: Member
+table: member
+fields:
+  # 注意：字段后面只写类型，不要写 index
+  tenantId: int
+  userId: int
+  role: AppRole
+
+  # 逻辑关联
+  tenant: Tenant?, relation(field=tenantId)
+  user: AppUser?, relation(field=userId, onDelete=Cascade)
+
+indexes:
+  # 联合唯一索引
+  user_tenant_unique:
+    fields: userId, tenantId
+    unique: true
+
+  # 如果你需要单独通过 tenantId 快速查询（比如查公司所有人），在这里加索引
+  member_tenant_idx:
+    fields: tenantId
+
+  # 如果你需要单独通过 userId 快速查询（比如查用户加入的所有公司），在这里加索引
+  member_user_idx:
+    fields: userId

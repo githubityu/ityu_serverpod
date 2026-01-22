@@ -1,0 +1,12 @@
+class: LoginResponse
+fields:
+  token: String
+  tokenExpiresAt: DateTime
+  refreshToken: String?
+
+  # 用户基础信息
+  userInfo: AppUser
+
+  # ！！！新增：用户所属的租户及角色列表
+  # 通过这个列表，前端可以获取租户名称 (member.tenant.name) 和角色 (member.role)
+  members: List<Member>?

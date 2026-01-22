@@ -1,0 +1,23 @@
+class: AppUser
+table: app_user
+fields:
+  uuid: String
+  username: String?
+  phoneNumber: String?
+  passwordHash: String?, scope=serverOnly
+  email: String?
+  fullName: String?
+  role: String, default='user'
+  isActive: bool, default=true
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  app_user_uuid_idx:
+    fields: uuid
+    unique: true
+  app_user_username_unique:
+    fields: username
+    unique: true
+  app_user_phone_unique:
+    fields: phoneNumber
+    unique: true

@@ -1,0 +1,42 @@
+emailIdp:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+jwtRefresh:
+  - refreshAccessToken:
+apiKey:
+  - getAll:
+  - createKey:
+  - deleteKey:
+  - toggleKeyStatus:
+  - getAuthenticatedAdmin:
+userAdmin:
+  - getAllUsers:
+  - updateUser:
+  - toggleUserActive:
+  - getAuthenticatedAdmin:
+account:
+  - getMyProfile:
+  - updateMyBio:
+  - ensureOwner:
+  - getAuthenticatedUser:
+order:
+  - createOrder:
+  - cancelOrder:
+  - getMyOrders:
+  - ensureOwner:
+  - getAuthenticatedUser:
+auth:
+  - login:
+  - loginApp:
+  - register:
+  - registerApp:
+  - signOutDevice:
+upload:
+  - upload:
+greeting:
+  - hello:

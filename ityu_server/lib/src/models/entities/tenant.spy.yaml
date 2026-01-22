@@ -1,0 +1,11 @@
+class: Tenant
+table: tenant
+fields:
+  name: String
+  code: String # 这里去掉 index
+
+indexes:
+  # 所有的索引都写在这里
+  tenant_code_unique:
+    fields: code
+    unique: true

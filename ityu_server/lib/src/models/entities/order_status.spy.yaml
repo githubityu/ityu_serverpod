@@ -1,0 +1,5 @@
+enum: OrderStatus
+values:
+  - pending
+  - paid
+  - cancelled
