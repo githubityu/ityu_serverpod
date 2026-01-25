@@ -4,6 +4,8 @@ WORKDIR /app
 COPY . .
 
 # Install dependencies and compile the server executable
+ENV PUB_HOSTED_URL=https://pub.flutter-io.cn
+ENV FLUTTER_STORAGE_BASE_URL=https://storage.flutter-io.cn
 RUN dart pub get
 RUN dart compile exe bin/main.dart -o bin/server
 

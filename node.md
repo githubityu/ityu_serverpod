@@ -42,11 +42,16 @@
 > docker-compose down -v
 > docker compose up --build --detach
 > serverpod generate
-> serverpod create-migration --force
+> serverpod create-migration
 > dart bin/main.dart --apply-migrations
-> dart bin/main.dart --apply-migrations --role repair
 
 #### 备份数据库
 
 > docker exec -t ityu_server-postgres-1 pg_dump -U postgres ityu > ~/Desktop/ityu_full_backup.sql
 > docker exec -i ityu_server-postgres-1 psql -U postgres -d ityu < ~/Desktop/ityu_full_backup.sql
+
+
+####
+>docker build -t ityu_server:v1.0 .
+>docker save -o ./ityu_server_v1.0.tar ityu_server:v1.0
+>docker load -i ityu_server_v1.0.tar

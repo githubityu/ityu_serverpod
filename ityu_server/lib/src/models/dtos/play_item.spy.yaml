@@ -1,0 +1,5 @@
+class: PlayItem
+fields:
+  playTitle: String
+  cTitleOutput: String
+  playUrl: String

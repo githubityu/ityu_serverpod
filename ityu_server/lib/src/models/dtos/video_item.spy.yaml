@@ -1,0 +1,5 @@
+class: VideoItem
+fields:
+  name: String
+  type: int
+  url: String

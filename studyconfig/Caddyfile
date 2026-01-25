@@ -1,0 +1,44 @@
+{
+    # 全局配置：自动管理证书的邮箱
+    email bbfx89625@gmail.com
+}
+
+# ---------------------------------------------------
+# 1. 静态资源域名 (wenzhuang.top)
+# ---------------------------------------------------
+wenzhuang.top, www.wenzhuang.top {
+    root * /var/www
+    encode zstd gzip
+    file_server
+
+    # 跨域设置：允许 Flutter/小程序 跨域访问图片、字体等资源
+    header {
+        Access-Control-Allow-Origin "*"
+        Access-Control-Allow-Methods "GET, OPTIONS"
+        Access-Control-Allow-Headers "*"
+    }
+
+    # SPA (单页应用) 路由支持，找不到文件时指向 index.html
+    try_files {path} /index.html
+}
+
+# ---------------------------------------------------
+# 2. API 域名 (api.wenzhuang.top)
+# ---------------------------------------------------
+api.wenzhuang.top {
+    reverse_proxy serverpod:8080
+}
+
+# ---------------------------------------------------
+# 3. 监控后台 (insights.wenzhuang.top)
+# ---------------------------------------------------
+insights.wenzhuang.top {
+    reverse_proxy serverpod:8081
+}
+
+# ---------------------------------------------------
+# 4. 小程序/RPC 域名 (app.wenzhuang.top)
+# ---------------------------------------------------
+app.wenzhuang.top {
+    reverse_proxy serverpod:8082
+}

@@ -34,14 +34,13 @@ class UserManager {
         createdAt: now,
         updatedAt: now,
       );
-      await AppUser.db.insertRow(session, appUser, transaction: transaction);
-
+      var savedUser = await AppUser.db.insertRow(session, appUser, transaction: transaction);
       await AuthUser.db.insertRow(
         session,
         AuthUser(id: UuidValue.fromString(uuid), scopeNames: scopeNames, createdAt: now),
         transaction: transaction,
       );
-      return appUser;
+      return savedUser;
     });
   }
 

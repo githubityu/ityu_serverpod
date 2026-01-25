@@ -1,0 +1,27 @@
+services:
+  caddy:
+    image: caddy:2.8-alpine
+    container_name: ityu_caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # 支持 HTTP/3
+    volumes:
+      # 1. 静态资源挂载：存放你的 Flutter Web 或 HTML 文件
+      - /var/www:/var/www
+      # 2. 配置文件挂载
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      # 3. 证书和数据持久化（非常重要，防止重启后重新申请证书触发频率限制）
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - web-network
+
+networks:
+  web-network:
+    external: true
+
+volumes:
+  caddy_data:
+  caddy_config:

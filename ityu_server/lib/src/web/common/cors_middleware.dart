@@ -4,73 +4,65 @@ class CorsMiddleware extends MiddlewareObject {
   @override
   Handler call(Handler next) {
     return (request) async {
-      // 1. 拦截并处理 OPTIONS 预检请求 (针对浏览器的跨域安全检查)
+      final corsHeaders = {
+        'Access-Control-Allow-Origin': ['*'],
+        'Access-Control-Allow-Methods': ['GET', 'POST', 'OPTIONS', 'DELETE', 'PUT', 'PATCH'],
+        'Access-Control-Allow-Headers': [
+          'Content-Type',
+          'Authorization',
+          'Token',
+          'X-App-Key',
+          'X-Requested-With',
+          'Accept',
+          'Origin',
+          'X-Server-Time',
+        ],
+        'Access-Control-Expose-Headers': ['Content-Length', 'X-Server-Time'],
+        'Access-Control-Max-Age': ['86400'],
+      };
+      // 1. 处理 OPTIONS 预检请求
       if (request.method == Method.options) {
         return Response.noContent(
           headers: Headers.build((h) {
-            // 注意：Serverpod 新版中 Header 的值必须是一个列表 []
-            h['Access-Control-Allow-Origin'] = ['*'];
-            h['Access-Control-Allow-Methods'] = [
-              'GET',
-              'POST',
-              'OPTIONS',
-              'DELETE',
-              'PUT',
-              'PATCH',
-            ];
-            h['Access-Control-Allow-Headers'] = [
-              'Content-Type',
-              'Authorization',
-              'Token',
-              'X-App-Key',
-              'X-Requested-With',
-            ];
-            h['Access-Control-Max-Age'] = ['86400']; // 24小时有效，减少预检频率
+            corsHeaders.forEach((key, value) {
+              h[key] = value;
+            });
           }),
         );
       }
+      // 2. 执行后续逻辑（AuthMiddleware -> 业务路由）
+      Response response;
+      try {
+        final result = await next(request);
 
-      // 2. 执行后续的业务逻辑（AuthMiddleware -> RpcGatewayRoute）
-      final result = await next(request);
-
-      // 3. 为正常返回的响应补上跨域头
-      if (result is Response) {
-        // 由于 Response 对象一旦创建通常是不可变的，
-        // 我们通过提取原有的状态码和 Body 来创建一个带有新 Header 的新响应
-        return Response(
-          result.statusCode,
-          body: result.body,
+        if (result is Response) {
+          response = result;
+        } else {
+          // 如果结果不是 Response 类型（例如重定向），则直接返回
+          return result;
+        }
+      } catch (e) {
+        // 捕获崩溃，补上跨域头返回 500，否则浏览器会显示 CORS 错误掩盖真实报错
+        return Response.internalServerError(
+          body: Body.fromString('Internal Server Error: $e'),
           headers: Headers.build((h) {
-            // 复制该请求原本已经设置的 Header (如 Content-Type)
-            h.addAll(result.headers);
-
-            // 强制覆盖/注入跨域所需的关键头
-            h['Access-Control-Allow-Origin'] = ['*'];
-            h['Access-Control-Allow-Methods'] = [
-              'GET',
-              'POST',
-              'OPTIONS',
-              'DELETE',
-              'PUT',
-              'PATCH',
-            ];
-            h['Access-Control-Allow-Headers'] = [
-              'Content-Type',
-              'Authorization',
-              'Token',
-              'X-App-Key',
-            ];
-            // 允许前端 JS 读取的特殊 Header（如果有的话）
-            h['Access-Control-Expose-Headers'] = [
-              'Content-Length',
-              'X-Server-Time',
-            ];
+            corsHeaders.forEach((key, value) => h[key] = value);
           }),
         );
       }
 
-      // 如果 result 是其他类型（如重定向），原样返回
-      return result;
+      // 3. 为正常响应注入头部
+      // 注意：Response 是不可变的，必须创建一个新实例
+      return Response(
+        response.statusCode,
+        body: response.body,
+        headers: Headers.build((h) {
+          // 复制原有的 Header
+          h.addAll(response.headers);
+          // 强制覆盖/注入跨域头
+          corsHeaders.forEach((k, v) => h[k] = v);
+        }),
+      );
     };
   }
 }

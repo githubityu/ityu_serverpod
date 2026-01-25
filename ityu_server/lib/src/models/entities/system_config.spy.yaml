@@ -1,0 +1,13 @@
+class: SystemConfig
+table: system_config
+fields:
+  configKey: String
+  configValue: String
+  description: String?
+
+# 唯一约束需要在这里定义
+indexes:
+  # 索引名称（自定义，建议有意义）
+  system_config_key_idx:
+    fields: configKey
+    unique: true

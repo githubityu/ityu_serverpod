@@ -30,7 +30,7 @@ class SecurityService extends BaseService {
       'registerForApp' => await registerForApp(args),
       'seedSuperAdmin' => await seedSuperAdmin(),
       'signOut' => await signOutDevice(args['authId']),
-      _ => throw AppException(message: '方法不支持', code: 400),
+      _ => throw AppException(message: '方法不支持$methodName', code: 400),
     };
   }
 
@@ -100,7 +100,7 @@ class SecurityService extends BaseService {
       tokenExpiresAt: authSuccess.tokenExpiresAt!,
       refreshToken: authSuccess.refreshToken,
       userInfo: user,
-      // members: members, // 多租户信息
+      members: members, // 多租户信息
     );
   }
 

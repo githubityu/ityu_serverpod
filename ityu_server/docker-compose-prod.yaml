@@ -1,0 +1,75 @@
+services:
+  # 1. 生产环境数据库 (Postgres + Vector)
+  postgres:
+    container_name: ityu_postgres
+    ports:
+      # 关键：前面加上 127.0.0.1
+      # 这意味着：只有服务器自己能访问 5432，公网依然无法访问
+      - "127.0.0.1:5432:5432"
+    image: pgvector/pgvector:pg16
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ityu
+      # 必须与 config/passwords.yaml 中的 databasePassword 保持一致
+      POSTGRES_PASSWORD: "OJe60JSZdXSYuDhdRrUHIcY3kbf2buOU"
+    volumes:
+      # 使用 Docker 管理卷，确保数据库数据不丢失
+      - ityu_db_data:/var/lib/postgresql/data
+    networks:
+      - ityu_network
+
+  # 2. 生产环境缓存 (Redis)
+  redis:
+    container_name: ityu_redis
+    image: redis:6.2.6
+    restart: always
+    # 如果你在 production.yaml 中开启了 redis，请确保密码一致
+    command: redis-server --requirepass "CBUkVQh3bd-maMg_QQfKZT93ROqsd4lj"
+    ports:
+      # 关键：前面加上 127.0.0.1
+      # 这样只有服务器本地能连，黑客从外面连不到 6379
+      - "127.0.0.1:6379:6379"
+    networks:
+      - ityu_network
+
+  # 3. Serverpod 后端程序
+  serverpod:
+    container_name: serverpod  # 对应 Caddyfile 里的 reverse_proxy 名字
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      - SERVERPOD_RUN_MODE=production
+    # 外部 Caddy 访问这些端口，内部网络是互通的
+    # 如果你想极致安全，可以把这些 ports 删掉，只靠 Caddy 暴露
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+      - "8082:8082"
+    volumes:
+      # 手动挂载：方便你在宿主机修改配置或查看文件
+      - ./assets/json_data:/app/assets/json_data
+      - /var/www/uploads:/var/www/uploads
+      - ./logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_started
+      redis:
+        condition: service_started
+    networks:
+      - ityu_network
+      - web-network  # 关键：加入 Caddy 所在的网络
+
+networks:
+  # 内部网络：用于 Serverpod 连接数据库和 Redis
+  ityu_network:
+    driver: bridge
+  # 外部网络：用于 Caddy 连接 Serverpod
+  web-network:
+    external: true
+
+volumes:
+  # 声明数据库持久化空间
+  ityu_db_data:

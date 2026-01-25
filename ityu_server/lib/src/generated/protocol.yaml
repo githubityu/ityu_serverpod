@@ -30,6 +30,9 @@ order:
   - getMyOrders:
   - ensureOwner:
   - getAuthenticatedUser:
+video:
+  - proxy:
+  - parse:
 auth:
   - login:
   - loginApp:

@@ -16,4 +16,5 @@ class CacheKey {
   /// 以后可以增加其他业务 Key，例如：
   /// 商品详情缓存: product:detail:123
   static String productDetail(int id) => 'product:detail:$id';
+  static String configKey(String key) => 'config:$key';
 }

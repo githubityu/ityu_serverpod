@@ -8,7 +8,7 @@ import '../../utils/web_utils.dart';
 
 class RpcGatewayRoute extends Route {
   // 保持对常用方法的支持
-  RpcGatewayRoute() : super(methods: {Method.post, Method.get});
+  RpcGatewayRoute() : super(methods: {Method.post, Method.get,Method.options});
 
   @override
   Future<Result> handleCall(Session session, Request request) async {
@@ -22,7 +22,7 @@ class RpcGatewayRoute extends Route {
 
       // 2. 合并参数：支持从 Body (JSON/Multipart) 和 URL Query 中同时读取
       // 这样逻辑更强健：GET 调用的查询参数也能传给 Service
-      final Map<String, dynamic> bodyArgs = await RpcParser.parseBody(request);
+      final Map<String, dynamic> bodyArgs = await RpcParser.parseBody(request,session);
       final Map<String, dynamic> queryArgs = request.url.queryParameters;
       final Map<String, dynamic> finalArgs = {...queryArgs, ...bodyArgs};
 
@@ -34,10 +34,8 @@ class RpcGatewayRoute extends Route {
       if (result is ResponseData) {
         return Rt.responseJson(body: result);
       }
-
       // 否则，使用通用的 Data 包装返回
       return Rt.okWithData(result);
-
     } on AppException catch (e) {
       // 捕获业务异常：使用对应的错误码
       return Rt.failWithStatusCode(e.code, e.message);

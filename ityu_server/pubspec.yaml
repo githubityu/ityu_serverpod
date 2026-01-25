@@ -9,8 +9,14 @@ environment:
 dependencies:
   serverpod: 3.2.3
   serverpod_auth_idp_server: 3.2.3
-  serverpod_auth_server: ^3.2.3
   bcrypt: ^1.2.0
+  path: ^1.9.1
+  serverpod_auth_server: ^3.2.3
+  crypton: ^2.2.1
+  encrypt: ^5.0.3
+dependency_overrides:
+  pointycastle: ^4.0.0
+
 
 dev_dependencies:
   lints: '>=3.0.0 <7.0.0'

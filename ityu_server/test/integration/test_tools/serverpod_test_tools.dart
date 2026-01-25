@@ -19,9 +19,10 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'package:ityu_server/src/generated/entities/api_key.dart' as _i5;
 import 'package:ityu_server/src/generated/entities/app_user.dart' as _i6;
 import 'package:ityu_server/src/generated/entities/order.dart' as _i7;
-import 'package:ityu_server/src/generated/dtos/login_response.dart' as _i8;
-import 'dart:typed_data' as _i9;
-import 'package:ityu_server/src/generated/greetings/greeting.dart' as _i10;
+import 'package:ityu_server/src/generated/dtos/video_item.dart' as _i8;
+import 'package:ityu_server/src/generated/dtos/login_response.dart' as _i9;
+import 'dart:typed_data' as _i10;
+import 'package:ityu_server/src/generated/greetings/greeting.dart' as _i11;
 import 'package:ityu_server/src/generated/protocol.dart';
 import 'package:ityu_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -141,6 +142,8 @@ class TestEndpoints {
 
   late final _OrderEndpoint order;
 
+  late final _VideoEndpoint video;
+
   late final _AuthEndpoint auth;
 
   late final _UploadEndpoint upload;
@@ -176,6 +179,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     order = _OrderEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    video = _VideoEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1102,6 +1109,79 @@ class _OrderEndpoint {
   }
 }
 
+class _VideoEndpoint {
+  _VideoEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<String> proxy(
+    _i1.TestSessionBuilder sessionBuilder,
+    String? url,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'video',
+            method: 'proxy',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'video',
+          methodName: 'proxy',
+          parameters: _i1.testObjectToJson({'url': url}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i8.VideoItem>> parse(
+    _i1.TestSessionBuilder sessionBuilder,
+    String? url,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'video',
+            method: 'parse',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'video',
+          methodName: 'parse',
+          parameters: _i1.testObjectToJson({'url': url}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<List<_i8.VideoItem>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _AuthEndpoint {
   _AuthEndpoint(
     this._endpointDispatch,
@@ -1149,7 +1229,7 @@ class _AuthEndpoint {
     });
   }
 
-  _i3.Future<_i8.LoginResponse?> loginApp(
+  _i3.Future<_i9.LoginResponse?> loginApp(
     _i1.TestSessionBuilder sessionBuilder,
     String identifier, {
     String? password,
@@ -1178,7 +1258,7 @@ class _AuthEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i8.LoginResponse?>);
+                as _i3.Future<_i9.LoginResponse?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1229,7 +1309,7 @@ class _AuthEndpoint {
     });
   }
 
-  _i3.Future<_i8.LoginResponse?> registerApp(
+  _i3.Future<_i9.LoginResponse?> registerApp(
     _i1.TestSessionBuilder sessionBuilder,
     String? username,
     String? phoneNumber,
@@ -1264,7 +1344,7 @@ class _AuthEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i8.LoginResponse?>);
+                as _i3.Future<_i9.LoginResponse?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1316,7 +1396,7 @@ class _UploadEndpoint {
 
   _i3.Future<List<String>> upload(
     _i1.TestSessionBuilder sessionBuilder,
-    List<_i9.ByteData> files,
+    List<_i10.ByteData> files,
     List<String> names,
   ) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
@@ -1360,7 +1440,7 @@ class _GreetingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i10.Greeting> hello(
+  _i3.Future<_i11.Greeting> hello(
     _i1.TestSessionBuilder sessionBuilder,
     String name,
   ) async {
@@ -1383,7 +1463,7 @@ class _GreetingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i10.Greeting>);
+                as _i3.Future<_i11.Greeting>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

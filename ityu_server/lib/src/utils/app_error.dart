@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import '../generated/exceptions/app_exception.dart';
 
 enum AppError {
@@ -57,5 +59,12 @@ extension AppErrorThrower on AppError {
   T check<T>(T value, bool Function(T value) predicate, {String? msg}) {
     if (!predicate(value)) throwIt(msg: msg);
     return value;
+  }
+  Future<File> requireFile(String path, {String? msg}) async {
+    final file = File(path);
+    if (!await file.exists()) {
+      throwIt(msg: msg ?? '文件不存在: $path');
+    }
+    return file;
   }
 }

@@ -19,10 +19,10 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:ityu_client/src/protocol/entities/api_key.dart' as _i5;
 import 'package:ityu_client/src/protocol/entities/app_user.dart' as _i6;
 import 'package:ityu_client/src/protocol/entities/order.dart' as _i7;
-import 'package:ityu_client/src/protocol/dtos/login_response.dart' as _i8;
-import 'dart:typed_data' as _i9;
-import 'package:ityu_client/src/protocol/greetings/greeting.dart' as _i10;
-import 'package:serverpod_auth_client/serverpod_auth_client.dart' as _i11;
+import 'package:ityu_client/src/protocol/dtos/video_item.dart' as _i8;
+import 'package:ityu_client/src/protocol/dtos/login_response.dart' as _i9;
+import 'dart:typed_data' as _i10;
+import 'package:ityu_client/src/protocol/greetings/greeting.dart' as _i11;
 import 'protocol.dart' as _i12;
 
 /// By extending [EmailIdpBaseEndpoint], the email identity provider endpoints
@@ -445,6 +445,30 @@ class EndpointOrder extends EndpointBaseApi {
 }
 
 /// {@category Endpoint}
+class EndpointVideo extends _i2.EndpointRef {
+  EndpointVideo(_i2.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'video';
+
+  /// 方案 1：通用代理接口 (解决 Web 跨域请求文本数据)
+  /// 客户端调用：client.video.proxy(url: "https://api.thirdparty.com/data")
+  _i3.Future<String> proxy(String? url) => caller.callServerEndpoint<String>(
+    'video',
+    'proxy',
+    {'url': url},
+  );
+
+  /// 方案 2：特定业务代理 (你之前的逻辑，直接返回解析好的模型)
+  _i3.Future<List<_i8.VideoItem>> parse(String? url) =>
+      caller.callServerEndpoint<List<_i8.VideoItem>>(
+        'video',
+        'parse',
+        {'url': url},
+      );
+}
+
+/// {@category Endpoint}
 class EndpointAuth extends _i2.EndpointRef {
   EndpointAuth(_i2.EndpointCaller caller) : super(caller);
 
@@ -466,11 +490,11 @@ class EndpointAuth extends _i2.EndpointRef {
     },
   );
 
-  _i3.Future<_i8.LoginResponse?> loginApp(
+  _i3.Future<_i9.LoginResponse?> loginApp(
     String identifier, {
     String? password,
     String? verificationCode,
-  }) => caller.callServerEndpoint<_i8.LoginResponse?>(
+  }) => caller.callServerEndpoint<_i9.LoginResponse?>(
     'auth',
     'loginApp',
     {
@@ -500,14 +524,14 @@ class EndpointAuth extends _i2.EndpointRef {
     },
   );
 
-  _i3.Future<_i8.LoginResponse?> registerApp(
+  _i3.Future<_i9.LoginResponse?> registerApp(
     String? username,
     String? phoneNumber,
     String password, {
     String? fullName,
     String? email,
     String? role,
-  }) => caller.callServerEndpoint<_i8.LoginResponse?>(
+  }) => caller.callServerEndpoint<_i9.LoginResponse?>(
     'auth',
     'registerApp',
     {
@@ -537,7 +561,7 @@ class EndpointUpload extends _i2.EndpointRef {
   String get name => 'upload';
 
   _i3.Future<List<String>> upload(
-    List<_i9.ByteData> files,
+    List<_i10.ByteData> files,
     List<String> names,
   ) => caller.callServerEndpoint<List<String>>(
     'upload',
@@ -559,8 +583,8 @@ class EndpointGreeting extends _i2.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i3.Future<_i10.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i10.Greeting>(
+  _i3.Future<_i11.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i11.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -570,13 +594,10 @@ class EndpointGreeting extends _i2.EndpointRef {
 class Modules {
   Modules(Client client) {
     serverpod_auth_idp = _i1.Caller(client);
-    auth = _i11.Caller(client);
     serverpod_auth_core = _i4.Caller(client);
   }
 
   late final _i1.Caller serverpod_auth_idp;
-
-  late final _i11.Caller auth;
 
   late final _i4.Caller serverpod_auth_core;
 }
@@ -616,6 +637,7 @@ class Client extends _i2.ServerpodClientShared {
     userAdmin = EndpointUserAdmin(this);
     account = EndpointAccount(this);
     order = EndpointOrder(this);
+    video = EndpointVideo(this);
     auth = EndpointAuth(this);
     upload = EndpointUpload(this);
     greeting = EndpointGreeting(this);
@@ -634,6 +656,8 @@ class Client extends _i2.ServerpodClientShared {
 
   late final EndpointOrder order;
 
+  late final EndpointVideo video;
+
   late final EndpointAuth auth;
 
   late final EndpointUpload upload;
@@ -650,6 +674,7 @@ class Client extends _i2.ServerpodClientShared {
     'userAdmin': userAdmin,
     'account': account,
     'order': order,
+    'video': video,
     'auth': auth,
     'upload': upload,
     'greeting': greeting,
@@ -658,7 +683,6 @@ class Client extends _i2.ServerpodClientShared {
   @override
   Map<String, _i2.ModuleEndpointCaller> get moduleLookup => {
     'serverpod_auth_idp': modules.serverpod_auth_idp,
-    'auth': modules.auth,
     'serverpod_auth_core': modules.serverpod_auth_core,
   };
 }

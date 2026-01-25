@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:mime/mime.dart';
 import 'package:serverpod/serverpod.dart';
 
+import '../generated/exceptions/app_exception.dart';
 import '../services/base_service.dart';
 import '../services/service_extensions.dart';
 import 'app_error.dart';
@@ -53,7 +54,7 @@ class RpcParser {
 
   /// 2. 统一 Body 参数解析逻辑
   /// 核心亮点：同时支持标准 JSON 和 微信小程序常用的 Multipart 文件上传
-  static Future<Map<String, dynamic>> parseBody(Request request) async {
+  static Future<Map<String, dynamic>> parseBody(Request request,Session session) async {
     final contentType = request.headers['content-type']?.firstOrNull ?? '';
 
     // --- 情况 A: 处理 Multipart (文件上传) ---
@@ -69,7 +70,8 @@ class RpcParser {
 
       Map<String, ByteData> files = {};
       Map<String, dynamic> fields = {};
-
+      final maxMb = int.tryParse(session.passwords['maxFileUploadMb'] ?? '10') ?? 10;
+      final maxBytes = maxMb * 1024 * 1024;
       await for (var part in parts) {
         final contentDisposition = part.headers['content-disposition'] ?? '';
 
@@ -80,8 +82,21 @@ class RpcParser {
 
         if (filename != null && fieldName != null) {
           // 收集文件字节
-          final bytes = await part.fold<List<int>>([], (prev, element) => prev..addAll(element));
-          files[filename] = ByteData.view(Uint8List.fromList(bytes).buffer);
+          final builder = BytesBuilder(copy: false);
+          int currentSize = 0;
+          await for (final chunk in part) {
+            currentSize += chunk.length;
+            if (currentSize > maxBytes) {
+              // 重点：一旦超过限制，立即抛出异常并停止读取流
+              throw AppException(
+                message: '文件大小超过限制 ($maxMb MB)',
+                code: 413,
+              );
+            }
+            builder.add(chunk);
+          }
+          final bytes = builder.takeBytes();
+          files[filename] = ByteData.view(bytes.buffer, bytes.offsetInBytes, bytes.length);
         } else if (fieldName != null) {
           // 收集普通文本字段
           final value = await utf8.decodeStream(part);
@@ -92,7 +107,6 @@ class RpcParser {
       // 合并返回：既包含文件，也包含普通表单字段
       return {...fields, 'files': files};
     }
-
     // --- 情况 B: 处理标准 JSON ---
     else {
       final body = await request.readAsString();

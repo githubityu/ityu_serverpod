@@ -17,15 +17,15 @@ import '../endpoints/admin/v1/api_key_endpoint.dart' as _i4;
 import '../endpoints/admin/v1/user_admin_endpoint.dart' as _i5;
 import '../endpoints/api/v1/account_endpoint.dart' as _i6;
 import '../endpoints/api/v1/order_endpoint.dart' as _i7;
-import '../endpoints/auth_endpoint.dart' as _i8;
-import '../endpoints/file_endpoint.dart' as _i9;
-import '../greetings/greeting_endpoint.dart' as _i10;
-import 'package:ityu_server/src/generated/entities/app_user.dart' as _i11;
-import 'package:ityu_server/src/generated/entities/order.dart' as _i12;
-import 'dart:typed_data' as _i13;
+import '../endpoints/api/v1/video_endpoint.dart' as _i8;
+import '../endpoints/auth_endpoint.dart' as _i9;
+import '../endpoints/file_endpoint.dart' as _i10;
+import '../greetings/greeting_endpoint.dart' as _i11;
+import 'package:ityu_server/src/generated/entities/app_user.dart' as _i12;
+import 'package:ityu_server/src/generated/entities/order.dart' as _i13;
+import 'dart:typed_data' as _i14;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
-    as _i14;
-import 'package:serverpod_auth_server/serverpod_auth_server.dart' as _i15;
+    as _i15;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i16;
 
@@ -69,19 +69,25 @@ class Endpoints extends _i1.EndpointDispatch {
           'order',
           null,
         ),
-      'auth': _i8.AuthEndpoint()
+      'video': _i8.VideoEndpoint()
+        ..initialize(
+          server,
+          'video',
+          null,
+        ),
+      'auth': _i9.AuthEndpoint()
         ..initialize(
           server,
           'auth',
           null,
         ),
-      'upload': _i9.UploadEndpoint()
+      'upload': _i10.UploadEndpoint()
         ..initialize(
           server,
           'upload',
           null,
         ),
-      'greeting': _i10.GreetingEndpoint()
+      'greeting': _i11.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -409,7 +415,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'user': _i1.ParameterDescription(
               name: 'user',
-              type: _i1.getType<_i11.AppUser>(),
+              type: _i1.getType<_i12.AppUser>(),
               nullable: false,
             ),
             'newPassword': _i1.ParameterDescription(
@@ -533,7 +539,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'order': _i1.ParameterDescription(
               name: 'order',
-              type: _i1.getType<_i12.Order>(),
+              type: _i1.getType<_i13.Order>(),
               nullable: false,
             ),
           },
@@ -618,6 +624,48 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
+    connectors['video'] = _i1.EndpointConnector(
+      name: 'video',
+      endpoint: endpoints['video']!,
+      methodConnectors: {
+        'proxy': _i1.MethodConnector(
+          name: 'proxy',
+          params: {
+            'url': _i1.ParameterDescription(
+              name: 'url',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['video'] as _i8.VideoEndpoint).proxy(
+                session,
+                params['url'],
+              ),
+        ),
+        'parse': _i1.MethodConnector(
+          name: 'parse',
+          params: {
+            'url': _i1.ParameterDescription(
+              name: 'url',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['video'] as _i8.VideoEndpoint).parse(
+                session,
+                params['url'],
+              ),
+        ),
+      },
+    );
     connectors['auth'] = _i1.EndpointConnector(
       name: 'auth',
       endpoint: endpoints['auth']!,
@@ -645,7 +693,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['auth'] as _i8.AuthEndpoint).login(
+              ) async => (endpoints['auth'] as _i9.AuthEndpoint).login(
                 session,
                 params['identifier'],
                 password: params['password'],
@@ -675,7 +723,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['auth'] as _i8.AuthEndpoint).loginApp(
+              ) async => (endpoints['auth'] as _i9.AuthEndpoint).loginApp(
                 session,
                 params['identifier'],
                 password: params['password'],
@@ -720,7 +768,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['auth'] as _i8.AuthEndpoint).register(
+              ) async => (endpoints['auth'] as _i9.AuthEndpoint).register(
                 session,
                 params['username'],
                 params['phoneNumber'],
@@ -768,7 +816,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['auth'] as _i8.AuthEndpoint).registerApp(
+              ) async => (endpoints['auth'] as _i9.AuthEndpoint).registerApp(
                 session,
                 params['username'],
                 params['phoneNumber'],
@@ -791,7 +839,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['auth'] as _i8.AuthEndpoint).signOutDevice(
+              ) async => (endpoints['auth'] as _i9.AuthEndpoint).signOutDevice(
                 session,
                 authId: params['authId'],
               ),
@@ -807,7 +855,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'files': _i1.ParameterDescription(
               name: 'files',
-              type: _i1.getType<List<_i13.ByteData>>(),
+              type: _i1.getType<List<_i14.ByteData>>(),
               nullable: false,
             ),
             'names': _i1.ParameterDescription(
@@ -820,7 +868,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['upload'] as _i9.UploadEndpoint).upload(
+              ) async => (endpoints['upload'] as _i10.UploadEndpoint).upload(
                 session,
                 params['files'],
                 params['names'],
@@ -845,16 +893,15 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['greeting'] as _i10.GreetingEndpoint).hello(
+              ) async => (endpoints['greeting'] as _i11.GreetingEndpoint).hello(
                 session,
                 params['name'],
               ),
         ),
       },
     );
-    modules['serverpod_auth_idp'] = _i14.Endpoints()
+    modules['serverpod_auth_idp'] = _i15.Endpoints()
       ..initializeEndpoints(server);
-    modules['serverpod_auth'] = _i15.Endpoints()..initializeEndpoints(server);
     modules['serverpod_auth_core'] = _i16.Endpoints()
       ..initializeEndpoints(server);
   }

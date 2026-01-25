@@ -1,13 +1,12 @@
-import 'dart:io';
 
 import 'package:ityu_server/src/auth/auth_handler.dart';
 import 'package:ityu_server/src/web/router.dart';
-import 'package:serverpod/protocol.dart';
 import 'package:serverpod/serverpod.dart';
 import 'package:serverpod_auth_idp_server/core.dart';
 import 'package:serverpod_auth_idp_server/providers/email.dart';
 
 import 'src/generated/endpoints.dart';
+import 'src/generated/protocol.dart';
 
 
 /// The starting point of the Serverpod server.
@@ -34,7 +33,6 @@ void run(List<String> args) async {
     ],
   );
 
-  final systemHandler = pod.authenticationHandler!;
 
   // --- 【修正后的身份校验处理器】 ---
   pod.authenticationHandler = (session, token) async {
@@ -50,7 +48,6 @@ void run(List<String> args) async {
 
     return null;
   };
-
   WebRouter.register(pod);
   await pod.start();
 }
